@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IRON PULSE — фітнес-клуб у Львові</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700;800&display=swap">
+<style>
+:root{--bg:#12141A;--card:#1E222B;--line:#2C313C;--lime:#C8F031;--text:#F5F6F8;--mute:#9AA1AF;--orange:#FF6B2C;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;margin:0;line-height:1.1}
+h1{font-weight:800;font-size:clamp(40px,8vw,88px);letter-spacing:-1px}
+h2{font-weight:800;font-size:clamp(28px,4.5vw,44px);margin-bottom:12px}
+h3{font-weight:700;font-size:21px;margin-bottom:8px}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:80px 0}
+.sub{color:var(--mute);max-width:60ch;margin-bottom:36px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(18,20,26,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:800 22px Montserrat,sans-serif;color:var(--lime)}
+nav{display:flex;gap:28px;align-items:center}
+nav a{color:var(--mute);font-weight:600}
+nav a:hover,nav a:focus-visible{color:var(--text)}
+.btn{display:inline-block;background:var(--lime);color:var(--bg);font-weight:600;border:2px solid var(--lime);border-radius:8px;padding:14px 26px;font-size:17px;cursor:pointer;font-family:inherit;min-height:48px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--lime)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+#burger{display:none;background:none;border:2px solid var(--line);color:var(--text);border-radius:8px;width:48px;height:48px;font-size:24px;cursor:pointer}
+.hero{padding:72px 0 88px;position:relative;overflow:hidden}
+.hero p.lead{font-size:20px;color:var(--mute);max-width:46ch;margin:24px 0 32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.pulse{position:absolute;left:0;right:0;bottom:24px;width:100%;height:90px;opacity:.9;pointer-events:none}
+.pulse path{stroke:var(--lime);stroke-width:3;fill:none;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease-out forwards,beat 4s 3.2s infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes beat{0%,100%{opacity:.9}50%{opacity:.35}}
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border-radius:14px;padding:26px;border:1px solid var(--line)}
+.card p{color:var(--mute);margin:0}
+.alt{background:#171A21}
+.price{display:flex;flex-direction:column;gap:10px;position:relative}
+.price .big{font:800 38px Montserrat,sans-serif;color:var(--lime)}
+.price .btn{margin-top:auto;opacity:0;transform:translateY(6px);transition:.2s}
+.price:hover .btn,.price:focus-within .btn{opacity:1;transform:none}
+.price.top{border-color:var(--lime)}
+.extra{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.extra div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.extra b{color:var(--lime)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.chip{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:10px 20px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--lime);color:var(--bg);border-color:var(--lime)}
+.sched{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:90px 90px 1fr 140px;gap:12px;padding:16px 4px;border-bottom:1px solid var(--line);align-items:center}
+.row span:last-child{color:var(--mute)}
+.row.hide{display:none}
+.av{width:64px;height:64px;border-radius:50%;background:var(--lime);color:var(--bg);display:grid;place-items:center;font:800 22px Montserrat,sans-serif;margin-bottom:14px}
+form{display:grid;gap:14px;max-width:520px}
+label{font-weight:600;display:grid;gap:6px}
+input,select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:14px;font:inherit;min-height:48px;width:100%}
+#ok{display:none;background:var(--card);border:1px solid var(--lime);border-radius:12px;padding:20px;max-width:520px}
+footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sticky{display:none}
+@media(max-width:900px){
+ .g3,.g4{grid-template-columns:1fr 1fr}
+ .extra{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ section{padding:56px 0}
+ #burger{display:block}
+ nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}
+ nav a{padding:14px 0;border-bottom:1px solid var(--line)}
+ nav .btn{display:none}
+ .g3,.g4{grid-template-columns:1fr}
+ .price .btn{opacity:1;transform:none}
+ .row{grid-template-columns:70px 1fr;grid-template-areas:"d t" "d n"}
+ .row span:nth-child(1){grid-area:d;font-weight:600}
+ .row span:nth-child(2){grid-area:t;color:var(--mute)}
+ .row span:nth-child(3){grid-area:n}
+ .row span:nth-child(4){display:none}
+ .sticky{display:block;position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:30;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+ footer{padding-bottom:96px}
+}
+@media(prefers-reduced-motion:reduce){.pulse path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a href="#top" class="logo">IRON PULSE</a>
+<nav id="menu" aria-label="Головне меню">
+<a href="#services">Послуги</a><a href="#pricing">Абонементи</a><a href="#schedule">Розклад</a><a href="#trainers">Тренери</a><a href="#contact">Контакти</a>
+<a href="#contact" class="btn">Пробне тренування</a>
+</nav>
+<button id="burger" aria-label="Відкрити меню" aria-expanded="false" aria-controls="menu">☰</button>
+</div>
+</header>
+
+<main id="top">
+<section class="hero">
+<div class="wrap">
+<h1>Твій ритм.<br>Твій результат.</h1>
+<p class="lead">Фітнес-клуб у Львові для тих, хто починає. Перше тренування безкоштовне, ціни без прихованих платежів, а тренер складе план на перший місяць.</p>
+<div class="cta"><a href="#contact" class="btn">Записатися на пробне</a><a href="#pricing" class="btn ghost">Подивитися ціни</a></div>
+</div>
+<svg class="pulse" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 H380 L410 50 L430 12 L460 82 L485 30 L505 50 H760 L790 50 L810 22 L835 74 L855 40 L870 50 H1200"/></svg>
+</section>
+
+<section class="alt" id="why">
+<div class="wrap">
+<h2>Чому IRON PULSE</h2>
+<p class="sub">Ми прибрали те, що відлякує новачків у більшості залів.</p>
+<div class="grid g3">
+<div class="card"><h3>Ціни на видноті</h3><p>Усі тарифи на одній сторінці. Жодних доплат і дрібного шрифту.</p></div>
+<div class="card"><h3>Старт із тренером</h3><p>Новачок отримує тренера й план на перший місяць безкоштовно.</p></div>
+<div class="card"><h3>Запис без дзвінків</h3><p>Обирайте заняття в розкладі й записуйтеся за хвилину.</p></div>
+</div>
+</div>
+</section>
+
+<section id="services">
+<div class="wrap">
+<h2>Послуги</h2>
+<p class="sub">Усе, щоб тренуватися в одному місці.</p>
+<div class="grid g4">
+<div class="card"><h3>Тренажерний зал</h3><p>Кардіо, тренажери й зона вільних ваг.</p></div>
+<div class="card"><h3>Групові заняття</h3><p>Йога, пілатес, HIIT, зумба, кросфіт.</p></div>
+<div class="card"><h3>Персональні тренування</h3><p>Індивідуальна програма під вашу ціль.</p></div>
+<div class="card"><h3>Відновлення</h3><p>Сауна та масаж після тренування.</p></div>
+</div>
+</div>
+</section>
+
+<section class="alt" id="pricing">
+<div class="wrap">
+<h2>Абонементи та ціни</h2>
+<p class="sub">Оберіть термін. Чим довший абонемент, тим вигідніше.</p>
+<div class="grid g3">
+<div class="card price"><h3>Місяць</h3><div class="big">1 200 грн</div><p>Безліміт на зал і групові заняття.</p><a href="#contact" class="btn">Обрати</a></div>
+<div class="card price top"><h3>3 місяці</h3><div class="big">3 200 грн</div><p>Це 1 067 грн на місяць. Найпопулярніший вибір.</p><a href="#contact" class="btn">Обрати</a></div>
+<div class="card price"><h3>Рік</h3><div class="big">10 800 грн</div><p>Це 900 грн на місяць і мінімум турбот.</p><a href="#contact" class="btn">Обрати</a></div>
+</div>
+<div class="extra">
+<div><span>Пробне тренування</span><b>0 грн</b></div>
+<div><span>Разове відвідування</span><b>250 грн</b></div>
+<div><span>Групове заняття</span><b>180 грн</b></div>
+<div><span>Персональне тренування</span><b>600 грн</b></div>
+<div><span>Пакет із 10 персональних</span><b>5 000 грн</b></div>
+<div><span>Сауна, 1 година</span><b>300 грн</b></div>
+</div>
+</div>
+</section>
+
+<section id="schedule">
+<div class="wrap">
+<h2>Розклад занять</h2>
+<p class="sub">Оберіть напрямок, щоб побачити лише потрібні заняття.</p>
+<div class="chips" id="chips">
+<button class="chip" data-f="all" aria-pressed="true">Усі</button>
+<button class="chip" data-f="yoga" aria-pressed="false">Йога й пілатес</button>
+<button class="chip" data-f="hiit" aria-pressed="false">HIIT</button>
+<button class="chip" data-f="power" aria-pressed="false">Силові</button>
+</div>
+<div class="sched">
+<div class="row" data-c="power"><span>Пн</span><span>07:30</span><span>Старт для новачків</span><span>Андрій К.</span></div>
+<div class="row" data-c="yoga"><span>Пн</span><span>19:00</span><span>Йога</span><span>Марія Л.</span></div>
+<div class="row" data-c="hiit"><span>Вт</span><span>18:30</span><span>HIIT 45 хв</span><span>Олег Д.</span></div>
+<div class="row" data-c="yoga"><span>Ср</span><span>08:00</span><span>Пілатес</span><span>Марія Л.</span></div>
+<div class="row" data-c="power"><span>Ср</span><span>19:30</span><span>Силове тренування</span><span>Андрій К.</span></div>
+<div class="row" data-c="hiit"><span>Чт</span><span>19:00</span><span>Кросфіт</span><span>Олег Д.</span></div>
+<div class="row" data-c="power"><span>Пт</span><span>18:00</span><span>Вільні ваги для початківців</span><span>Софія Т.</span></div>
+<div class="row" data-c="yoga"><span>Сб</span><span>11:00</span><span>Йога для відновлення</span><span>Софія Т.</span></div>
+</div>
+</div>
+</section>
+
+<section class="alt" id="trainers">
+<div class="wrap">
+<h2>Тренери</h2>
+<p class="sub">Працюємо з новачками й тими, хто повертається після перерви.</p>
+<div class="grid g4">
+<div class="card"><div class="av">АК</div><h3>Андрій К.</h3><p>Силові тренування, техніка вправ</p></div>
+<div class="card"><div class="av">МЛ</div><h3>Марія Л.</h3><p>Йога, пілатес, відновлення після декрету</p></div>
+<div class="card"><div class="av">ОД</div><h3>Олег Д.</h3><p>HIIT і кросфіт для швидкого результату</p></div>
+<div class="card"><div class="av">СТ</div><h3>Софія Т.</h3><p>Перший місяць у залі, мобільність</p></div>
+</div>
+</div>
+</section>
+
+<section id="reviews">
+<div class="wrap">
+<h2>Відгуки</h2>
+<p class="sub">Приклади відгуків для навчального макета.</p>
+<div class="grid g3">
+<div class="card"><p>Боялася йти в зал, але тренер усе пояснив. За місяць додалося енергії.</p><h3 style="margin-top:14px;font-size:17px">Олена, студентка</h3></div>
+<div class="card"><p>Записуюсь на заняття з телефону після роботи. Дуже зручно.</p><h3 style="margin-top:14px;font-size:17px">Андрій, менеджер</h3></div>
+<div class="card"><p>Групи для початківців допомогли повернутися до тренувань без страху.</p><h3 style="margin-top:14px;font-size:17px">Марія, мама двох дітей</h3></div>
+</div>
+</div>
+</section>
+
+<section class="alt" id="contact">
+<div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px">
+<div>
+<h2>Запишіться на пробне тренування</h2>
+<p class="sub">Залиште контакти, і ми зателефонуємо, щоб узгодити час.</p>
+<p><b>Адреса:</b> м. Львів, вул. Зелена, 12</p>
+<p><b>Години:</b> щодня 07:00–22:00</p>
+<p><b>Телефон:</b> +380 00 000 00 00</p>
+</div>
+<div>
+<form id="f">
+<label>Імʼя<input name="n" required autocomplete="name"></label>
+<label>Телефон<input name="p" type="tel" required autocomplete="tel" placeholder="+380"></label>
+<label>Ваша ціль<select name="g"><option>Почати тренуватися</option><option>Схуднути</option><option>Набрати масу</option><option>Відновитися після перерви</option></select></label>
+<button class="btn" type="submit">Записатися на пробне</button>
+</form>
+<div id="ok" role="status"></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>IRON PULSE, навчальний проєкт. Ціни й контакти умовні.</span>
+<span>Виконав студент Холявка Максим, група 42ПЗ</span>
+</div>
+</footer>
+<a href="#contact" class="btn sticky">Пробне тренування</a>
+
+<script>
+var b=document.getElementById('burger'),m=document.getElementById('menu');
+b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰'});
+m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded',false);b.textContent='☰'}});
+var chips=document.querySelectorAll('.chip'),rows=document.querySelectorAll('.row');
+chips.forEach(function(c){c.addEventListener('click',function(){
+chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+rows.forEach(function(r){r.classList.toggle('hide',c.dataset.f!=='all'&&r.dataset.c!==c.dataset.f)})})});
+document.getElementById('f').addEventListener('submit',function(e){
+e.preventDefault();var n=this.n.value.trim(),o=document.getElementById('ok');
+o.textContent='Дякуємо, '+n+'! Заявку на пробне тренування прийнято. Ми зателефонуємо найближчим часом.';
+o.style.display='block';this.style.display='none'});
+</script>
+</body>
+</html>
